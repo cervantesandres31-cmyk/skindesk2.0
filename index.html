@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SkinDesk · La plataforma para cosmetólogas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF7F2;--surface:#FFFFFF;--text:#2B3534;--muted:#66726F;--primary:#5C6E6C;--on-primary:#FFFFFF;--accent:#BB7154;--accent-text:#9A5A3F;--gold:#D2A96A;--rose:#C58F8A;--tint:#E8EEE9;--line:#E3DDD2;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1A2120;--surface:#232C2B;--text:#EEF0EA;--muted:#A9B4AF;--primary:#A6B7AA;--on-primary:#1A2120;--accent:#D9936F;--accent-text:#E0A07E;--tint:#2B3634;--line:#35413F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1A2120;--surface:#232C2B;--text:#EEF0EA;--muted:#A9B4AF;--primary:#A6B7AA;--on-primary:#1A2120;--accent:#D9936F;--accent-text:#E0A07E;--tint:#2B3634;--line:#35413F;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 100px)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Open Sans',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.15;margin:0}
+p{margin:0}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+.logo{font-size:1.4rem;font-weight:800;color:var(--primary);text-decoration:none;letter-spacing:-.02em}
+.logo b{color:var(--accent)}
+nav{display:flex;gap:4px 22px;flex-wrap:wrap}
+nav a{color:var(--text);text-decoration:none;font-weight:600;font-size:.95rem;padding:6px 2px;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--accent)}
+@media (max-width:560px){.bar{justify-content:center}nav{justify-content:center;gap:4px 16px}nav a{font-size:.9rem}}
+section{padding:76px 0}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--accent-text);margin-bottom:12px}
+.h2{font-size:clamp(1.7rem,3.6vw,2.4rem);font-weight:800;letter-spacing:-.02em}
+.lead{color:var(--muted);font-size:1.05rem;max-width:620px;margin-top:14px}
+.hero{padding:64px 0 76px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+@media (max-width:820px){.hero .wrap{grid-template-columns:1fr}}
+h1{font-size:clamp(2.1rem,5.2vw,3.3rem);font-weight:800;letter-spacing:-.03em}
+h1 em{font-style:normal;color:var(--accent-text)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:700;font-size:.98rem;text-decoration:none;border:2px solid var(--primary);background:var(--primary);color:var(--on-primary)}
+.btn.ghost{background:transparent;color:var(--primary)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{font-size:.82rem;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--tint);color:var(--primary)}
+.mock{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 18px 40px -22px rgba(43,53,52,.35)}
+.mock-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-weight:700}
+.badge{font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--gold);color:#2B3534}
+.row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px solid var(--line);font-size:.92rem}
+.row span:first-child{font-weight:700}
+.row span:last-child{color:var(--muted);text-align:right}
+.alt{background:var(--tint)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:40px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px}
+.alt .card{border-color:transparent}
+.ico{width:40px;height:40px;border-radius:12px;background:var(--tint);color:var(--accent-text);display:grid;place-items:center;font-size:1.15rem;margin-bottom:14px}
+.alt .ico{background:var(--bg)}
+.card h3{font-size:1.1rem;font-weight:700;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.95rem}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+@media (max-width:820px){.split{grid-template-columns:1fr}}
+.list{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.list li{padding-left:28px;position:relative}
+.list li::before{content:"✓";position:absolute;left:0;top:0;color:var(--accent-text);font-weight:800}
+.ing{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.ing span{font-size:.85rem;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.ing span.on{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.ficha h3{font-size:1.2rem;margin-bottom:4px}
+.ficha small{color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-top:40px}
+.step{display:flex;gap:18px}
+.num{flex:none;width:46px;height:46px;border-radius:50%;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;font-weight:800;font-size:1.15rem}
+.step .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.step .tags span{font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--tint);color:var(--primary)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;max-width:780px;margin:44px auto 0}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:30px;display:flex;flex-direction:column;position:relative}
+.plan.pro{border:2px solid var(--accent)}
+.plan .badge{position:absolute;top:-13px;right:24px;background:var(--accent);color:#fff}
+.plan h3{font-size:1.3rem;font-weight:800}
+.plan .sub{color:var(--muted);font-size:.93rem;margin-top:4px}
+.price{margin:22px 0 4px;font-size:3rem;font-weight:800;letter-spacing:-.03em}
+.price small{font-size:.9rem;font-weight:600;color:var(--muted);letter-spacing:0;margin-left:4px}
+.plan .list{margin:20px 0 28px;flex:1}
+.plan .btn{text-align:center}
+.center{text-align:center}
+.center .lead{margin-left:auto;margin-right:auto}
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 24px;align-items:center}
+footer a{color:var(--primary);font-weight:600}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="#inicio">Skin<b>Desk</b></a>
+    <nav aria-label="Menú principal">
+      <a href="#funciones">Funciones</a>
+      <a href="#atlas">Atlas</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#planes">Planes</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Para cosmetólogas y esteticistas</span>
+      <h1>Valora, diseña la rutina y da seguimiento a cada clienta, <em>en un solo lugar.</em></h1>
+      <p class="lead">SkinDesk reúne valoración de la piel, atlas dermocosmético, rutinas faciales y planes de servicio que puedes compartir con tus clientas.</p>
+      <div class="btns">
+        <a class="btn" href="#planes">Ver planes</a>
+        <a class="btn ghost" href="#como-funciona">Cómo funciona</a>
+      </div>
+      <div class="chips"><span class="chip">México</span><span class="chip">Colombia</span><span class="chip">Chile</span><span class="chip">Argentina</span></div>
+    </div>
+    <div class="mock" aria-label="Ejemplo de plan de servicio">
+      <div class="mock-h"><span>Plan de servicio</span><span class="badge">Compartido</span></div>
+      <div class="row"><span>Valoración</span><span>Piel mixta · acné leve</span></div>
+      <div class="row"><span>Rutina de día</span><span>Limpiador · Sérum · Protector</span></div>
+      <div class="row"><span>Rutina de noche</span><span>Limpiador · Activo · Hidratante</span></div>
+      <div class="row"><span>Seguimiento</span><span>Próxima revisión en 4 semanas</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="funciones">
+  <div class="wrap">
+    <span class="eyebrow">Funciones</span>
+    <h2 class="h2">Todo lo que pasa en tu cabina, ordenado.</h2>
+    <p class="lead">Así funciona el sistema: cada clienta tiene su expediente, y de él salen la valoración, la rutina y el plan que le entregas.</p>
+    <div class="grid">
+      <div class="card"><div class="ico">✦</div><h3>Valoración guiada</h3><p>Registra mapa facial, clasificación de la piel, sensaciones, acné, cicatrices y observaciones paso a paso.</p></div>
+      <div class="card"><div class="ico">✦</div><h3>Expediente de la clienta</h3><p>Su historial de valoraciones, rutinas y servicios en un solo lugar, siempre a la mano.</p></div>
+      <div class="card"><div class="ico">✦</div><h3>Atlas dermocosmético</h3><p>Consulta ingredientes, activos y productos con fichas claras mientras trabajas.</p></div>
+      <div class="card"><div class="ico">✦</div><h3>Rutinas faciales</h3><p>Arma la rutina de día y de noche de cada clienta, paso por paso y con productos concretos.</p></div>
+      <div class="card"><div class="ico">✦</div><h3>Plan compartible</h3><p>Entrega a tu clienta un plan de servicio claro y profesional, listo para compartir.</p></div>
+      <div class="card"><div class="ico">✦</div><h3>Seguimiento</h3><p>Registra la evolución de la piel, ajusta la rutina y mantén el contacto entre cita y cita.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="atlas">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow">Atlas</span>
+      <h2 class="h2">Atlas dermocosmético hecho para cosmetólogas.</h2>
+      <p class="lead">Tu consulta de ingredientes, activos y productos, con el lenguaje de tu profesión y sin perder tiempo buscando en mil sitios.</p>
+      <ul class="list">
+        <li>Busca por ingrediente, activo o producto.</li>
+        <li>Fichas técnicas con ingredientes, modo de uso y beneficios.</li>
+        <li>Úsalo en cabina y al armar la rutina de tu clienta.</li>
+      </ul>
+    </div>
+    <div class="mock ficha" aria-label="Ejemplo de ficha del atlas">
+      <div class="ing"><span class="on">Niacinamida</span><span>Retinol</span><span>Ácido salicílico</span><span>Vitamina C</span><span>Ácido hialurónico</span></div>
+      <h3>Niacinamida</h3>
+      <small>Ficha de ejemplo</small>
+      <div class="row"><span>Beneficios</span><span>Control de sebo · tono uniforme</span></div>
+      <div class="row"><span>Ideal para</span><span>Piel mixta o grasa</span></div>
+      <div class="row"><span>Modo de uso</span><span>Día y noche</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="como-funciona">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Cómo funciona</span>
+      <h2 class="h2">De la valoración al seguimiento, en 4 pasos.</h2>
+      <p class="lead">Un flujo simple que sigues con cada clienta.</p>
+    </div>
+    <div class="steps">
+      <div class="card step"><div class="num">1</div><div><h3>Valoración</h3><p>Evalúa la piel de tu clienta con un recorrido guiado y deja todo registrado en su expediente.</p><div class="tags"><span>Mapa facial</span><span>Clasificación</span><span>Acné</span><span>Cicatrices</span></div></div></div>
+      <div class="card step"><div class="num">2</div><div><h3>Construye su rutina facial</h3><p>Con la valoración a la vista, elige los productos del atlas y organiza la rutina de día y de noche.</p><div class="tags"><span>Día</span><span>Noche</span><span>Productos del atlas</span></div></div></div>
+      <div class="card step"><div class="num">3</div><div><h3>Comparte el plan del servicio</h3><p>Reúne valoración, rutina y recomendaciones en un plan claro y envíaselo a tu clienta.</p><div class="tags"><span>Plan profesional</span><span>Fácil de compartir</span></div></div></div>
+      <div class="card step"><div class="num">4</div><div><h3>Da seguimiento</h3><p>Revisa cómo evoluciona la piel, ajusta la rutina y acompaña a tu clienta después de cada cita.</p><div class="tags"><span>Evolución</span><span>Ajustes</span><span>Citas</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="planes">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Planes</span>
+      <h2 class="h2">Elige el plan para tu cabina.</h2>
+      <p class="lead">Empieza con lo esencial o desbloquea todo SkinDesk con el plan Pro.</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <h3>Básico</h3>
+        <p class="sub">Lo esencial para empezar.</p>
+        <div class="price">$100<small>MXN / mes</small></div>
+        <ul class="list">
+          <li>Valoración guiada de la piel</li>
+          <li>Expediente de clientas</li>
+          <li>Rutinas faciales</li>
+          <li>Plan de servicio compartible</li>
+        </ul>
+        <a class="btn ghost" href="https://skindesk.co" target="_blank" rel="noopener">Elegir Básico</a>
+      </div>
+      <div class="plan pro">
+        <span class="badge">Recomendado</span>
+        <h3>Pro</h3>
+        <p class="sub">Para crecer con todas las herramientas.</p>
+        <div class="price">$199<small>MXN / mes</small></div>
+        <ul class="list">
+          <li>Todo lo del plan Básico</li>
+          <li>Atlas dermocosmético completo</li>
+          <li>Seguimiento de la evolución</li>
+          <li>Reservas en línea</li>
+        </ul>
+        <a class="btn" href="https://skindesk.co" target="_blank" rel="noopener">Elegir Pro</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 SkinDesk · Hecho para cosmetólogas de Latinoamérica</span>
+    <a href="mailto:soporte@skindesk.co">soporte@skindesk.co</a>
+  </div>
+</footer>
+</body>
+</html>
