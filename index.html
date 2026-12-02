@@ -60,11 +60,22 @@ h1 em{font-style:normal;color:var(--accent-text)}
 .list{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
 .list li{padding-left:28px;position:relative}
 .list li::before{content:"✓";position:absolute;left:0;top:0;color:var(--accent-text);font-weight:800}
-.ing{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
-.ing span{font-size:.85rem;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
-.ing span.on{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
-.ficha h3{font-size:1.2rem;margin-bottom:4px}
-.ficha small{color:var(--muted)}
+.ing{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.ing button{font:inherit;font-size:.85rem;font-weight:600;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.ing button:hover{border-color:var(--primary);color:var(--primary)}
+.ing button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ing button[aria-selected="true"]{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.ficha h3{font-size:1.3rem;margin-bottom:2px}
+.ficha .tipo{color:var(--accent-text);font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.ficha .desc{color:var(--muted);font-size:.93rem;margin:10px 0 14px}
+.ficha h4{font-size:.85rem;font-weight:700;margin:0 0 8px}
+.ficha .ben{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:7px}
+.ficha .ben li{position:relative;padding-left:22px;font-size:.92rem}
+.ficha .ben li::before{content:"✓";position:absolute;left:0;color:var(--accent-text);font-weight:800}
+.ficha .aviso{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--tint);font-size:.86rem}
+.ficha .aviso b{color:var(--accent-text)}
+@media (prefers-reduced-motion:no-preference){.ficha-body{animation:fade .25s ease}}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-top:40px}
 .step{display:flex;gap:18px}
 .num{flex:none;width:46px;height:46px;border-radius:50%;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;font-weight:800;font-size:1.15rem}
@@ -151,13 +162,30 @@ footer a{color:var(--primary);font-weight:600}
         <li>Úsalo en cabina y al armar la rutina de tu clienta.</li>
       </ul>
     </div>
-    <div class="mock ficha" aria-label="Ejemplo de ficha del atlas">
-      <div class="ing"><span class="on">Niacinamida</span><span>Retinol</span><span>Ácido salicílico</span><span>Vitamina C</span><span>Ácido hialurónico</span></div>
-      <h3>Niacinamida</h3>
-      <small>Ficha de ejemplo</small>
-      <div class="row"><span>Beneficios</span><span>Control de sebo · tono uniforme</span></div>
-      <div class="row"><span>Ideal para</span><span>Piel mixta o grasa</span></div>
-      <div class="row"><span>Modo de uso</span><span>Día y noche</span></div>
+    <div class="mock ficha">
+      <div class="ing" role="tablist" aria-label="Compuestos del atlas">
+        <button type="button" role="tab" data-id="niacinamida" aria-selected="true" aria-controls="ficha-body">Niacinamida</button>
+        <button type="button" role="tab" data-id="retinol" aria-selected="false" aria-controls="ficha-body" tabindex="-1">Retinol</button>
+        <button type="button" role="tab" data-id="salicilico" aria-selected="false" aria-controls="ficha-body" tabindex="-1">Ácido salicílico</button>
+        <button type="button" role="tab" data-id="vitc" aria-selected="false" aria-controls="ficha-body" tabindex="-1">Vitamina C</button>
+        <button type="button" role="tab" data-id="hialuronico" aria-selected="false" aria-controls="ficha-body" tabindex="-1">Ácido hialurónico</button>
+      </div>
+      <div id="ficha-body" class="ficha-body" role="tabpanel" aria-live="polite">
+        <span class="tipo">Vitamina B3</span>
+        <h3>Niacinamida</h3>
+        <p class="desc">Activo versátil y bien tolerado que fortalece la barrera cutánea y equilibra la piel.</p>
+        <h4>Beneficios</h4>
+        <ul class="ben">
+          <li>Regula la producción de sebo y afina la apariencia de los poros.</li>
+          <li>Fortalece la barrera al estimular la síntesis de ceramidas.</li>
+          <li>Ayuda a unificar el tono y atenuar manchas.</li>
+          <li>Calma el enrojecimiento asociado al acné.</li>
+        </ul>
+        <div class="row"><span>Ideal para</span><span>Piel mixta, grasa, con acné o sensible</span></div>
+        <div class="row"><span>Concentración habitual</span><span>2–10%</span></div>
+        <div class="row"><span>Modo de uso</span><span>Día y noche</span></div>
+        <div class="aviso"><b>Precaución:</b> por encima del 10% puede irritar a pieles sensibles.</div>
+      </div>
     </div>
   </div>
 </section>
@@ -222,5 +250,123 @@ footer a{color:var(--primary);font-weight:600}
     <a href="mailto:soporte@skindesk.co">soporte@skindesk.co</a>
   </div>
 </footer>
+
+<script>
+(function(){
+  var fichas = {
+    niacinamida: {
+      tipo: "Vitamina B3",
+      nombre: "Niacinamida",
+      desc: "Activo versátil y bien tolerado que fortalece la barrera cutánea y equilibra la piel.",
+      beneficios: [
+        "Regula la producción de sebo y afina la apariencia de los poros.",
+        "Fortalece la barrera al estimular la síntesis de ceramidas.",
+        "Ayuda a unificar el tono y atenuar manchas.",
+        "Calma el enrojecimiento asociado al acné."
+      ],
+      ideal: "Piel mixta, grasa, con acné o sensible",
+      concentracion: "2–10%",
+      uso: "Día y noche",
+      precaucion: "por encima del 10% puede irritar a pieles sensibles."
+    },
+    retinol: {
+      tipo: "Derivado de la vitamina A",
+      nombre: "Retinol",
+      desc: "Referente en renovación celular y antienvejecimiento; se convierte en ácido retinoico dentro de la piel.",
+      beneficios: [
+        "Acelera la renovación celular y mejora la textura.",
+        "Estimula la producción de colágeno y suaviza líneas finas.",
+        "Ayuda a destapar poros y prevenir comedones.",
+        "Atenúa manchas y unifica el tono con el uso constante."
+      ],
+      ideal: "Fotoenvejecimiento, textura irregular, acné comedónico",
+      concentracion: "0.1–1%",
+      uso: "Solo de noche, iniciar 2–3 veces por semana",
+      precaucion: "puede causar resequedad y descamación al inicio. Usar protector solar diario y evitar en embarazo y lactancia."
+    },
+    salicilico: {
+      tipo: "Beta hidroxiácido (BHA)",
+      nombre: "Ácido salicílico",
+      desc: "Exfoliante liposoluble que penetra en el poro y limpia desde el interior.",
+      beneficios: [
+        "Disuelve el sebo y desobstruye los poros.",
+        "Reduce puntos negros y comedones.",
+        "Exfolia suavemente y mejora la textura.",
+        "Tiene efecto antiinflamatorio sobre lesiones de acné."
+      ],
+      ideal: "Piel grasa, con acné o poros dilatados",
+      concentracion: "0.5–2%",
+      uso: "Noche, o día con protector solar",
+      precaucion: "puede resecar si se combina con otros exfoliantes o retinoides. Evitar en personas con alergia a los salicilatos."
+    },
+    vitc: {
+      tipo: "Antioxidante · ácido L-ascórbico",
+      nombre: "Vitamina C",
+      desc: "Antioxidante clave para luminosidad y protección frente al daño ambiental.",
+      beneficios: [
+        "Neutraliza radicales libres y refuerza la protección solar.",
+        "Aporta luminosidad e ilumina el tono apagado.",
+        "Inhibe la producción de melanina y atenúa manchas.",
+        "Participa en la síntesis de colágeno."
+      ],
+      ideal: "Piel opaca, con manchas o signos de envejecimiento",
+      concentracion: "10–20%",
+      uso: "De día, antes del protector solar",
+      precaucion: "se oxida con la luz y el aire; guardarla bien cerrada. Las concentraciones altas pueden picar en pieles sensibles."
+    },
+    hialuronico: {
+      tipo: "Humectante",
+      nombre: "Ácido hialurónico",
+      desc: "Molécula que atrae y retiene agua para hidratar las capas superficiales de la piel.",
+      beneficios: [
+        "Retiene agua y aporta hidratación inmediata.",
+        "Rellena visualmente las líneas finas por deshidratación.",
+        "Mejora la elasticidad y la suavidad de la piel.",
+        "Es apto para casi todo tipo de piel."
+      ],
+      ideal: "Todo tipo de piel, sobre todo deshidratada",
+      concentracion: "0.1–2%",
+      uso: "Día y noche, sobre la piel húmeda",
+      precaucion: "aplicar después una crema hidratante para sellar la hidratación, sobre todo en climas secos."
+    }
+  };
+
+  var tabs = document.querySelectorAll('.ing [role="tab"]');
+  var body = document.getElementById('ficha-body');
+
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+  function mostrar(id){
+    var f = fichas[id];
+    if (!f) return;
+    body.innerHTML =
+      '<span class="tipo">' + esc(f.tipo) + '</span>' +
+      '<h3>' + esc(f.nombre) + '</h3>' +
+      '<p class="desc">' + esc(f.desc) + '</p>' +
+      '<h4>Beneficios</h4>' +
+      '<ul class="ben">' + f.beneficios.map(function(b){ return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' +
+      '<div class="row"><span>Ideal para</span><span>' + esc(f.ideal) + '</span></div>' +
+      '<div class="row"><span>Concentración habitual</span><span>' + esc(f.concentracion) + '</span></div>' +
+      '<div class="row"><span>Modo de uso</span><span>' + esc(f.uso) + '</span></div>' +
+      '<div class="aviso"><b>Precaución:</b> ' + esc(f.precaucion) + '</div>';
+    body.classList.remove('ficha-body'); void body.offsetWidth; body.classList.add('ficha-body');
+    tabs.forEach(function(t){
+      var activo = t.getAttribute('data-id') === id;
+      t.setAttribute('aria-selected', activo ? 'true' : 'false');
+      t.setAttribute('tabindex', activo ? '0' : '-1');
+    });
+  }
+
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ mostrar(t.getAttribute('data-id')); });
+    t.addEventListener('keydown', function(e){
+      var n = null;
+      if (e.key === 'ArrowRight') n = (i + 1) % tabs.length;
+      if (e.key === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+      if (n !== null){ e.preventDefault(); tabs[n].focus(); mostrar(tabs[n].getAttribute('data-id')); }
+    });
+  });
+})();
+</script>
 </body>
 </html>
