@@ -75,6 +75,40 @@ h1 em{font-style:normal;color:var(--accent-text)}
 .ficha .aviso{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--tint);font-size:.86rem}
 .ficha .aviso b{color:var(--accent-text)}
 @media (prefers-reduced-motion:no-preference){.ficha-body{animation:fade .25s ease}}
+.inv{margin-top:18px;display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;align-items:start;padding:30px}
+@media (max-width:860px){.inv{grid-template-columns:1fr;padding:22px}}
+.inv-info h3{font-size:1.45rem;font-weight:800;margin:10px 0 8px}
+.inv-info>p{color:var(--muted)}
+.inv-info .list{margin-top:18px}
+.nuevo{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--accent);color:#fff}
+.etiquetas{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tag{display:inline-block;font-size:.76rem;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.t-stock{background:#DDE7E0;color:#3E4F4D}
+.t-bajo{background:#F3DCD9;color:#8A4842}
+.t-venta{background:#F1E3C9;color:#6F5320}
+.t-gasto{background:#F1D9CC;color:#8A4A30}
+.t-resurtido{background:#D9E3EE;color:#34506B}
+.inv-panel{box-shadow:none}
+.alt .inv-panel{background:var(--bg)}
+.inv-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.inv-tabs button{font:inherit;font-size:.86rem;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.inv-tabs button:hover{border-color:var(--primary);color:var(--primary)}
+.inv-tabs button:focus-visible,.inv-add:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.inv-tabs button[aria-selected="true"]{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.inv-resumen{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 6px}
+.inv-resumen div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.inv-resumen small{display:block;color:var(--muted);font-size:.74rem;line-height:1.3}
+.inv-resumen b{font-size:1.1rem;font-variant-numeric:tabular-nums}
+.inv-resumen b.pos{color:var(--primary)}
+@media (max-width:420px){.inv-resumen{grid-template-columns:1fr}}
+.inv-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.inv-item:first-child{border-top:0}
+.inv-item .nom{font-weight:700;font-size:.93rem}
+.inv-item .det{color:var(--muted);font-size:.82rem}
+.inv-item .der{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.inv-item .monto{font-weight:700;font-size:.92rem;font-variant-numeric:tabular-nums}
+.inv-add{width:100%;margin-top:14px;opacity:.9;cursor:default}
+.inv-nota{text-align:center;color:var(--muted);font-size:.76rem;margin-top:8px}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-top:40px}
 .step{display:flex;gap:18px}
@@ -146,6 +180,43 @@ footer a{color:var(--primary);font-weight:600}
       <div class="card"><div class="ico">✦</div><h3>Rutinas faciales</h3><p>Arma la rutina de día y de noche de cada clienta, paso por paso y con productos concretos.</p></div>
       <div class="card"><div class="ico">✦</div><h3>Plan compartible</h3><p>Entrega a tu clienta un plan de servicio claro y profesional, listo para compartir.</p></div>
       <div class="card"><div class="ico">✦</div><h3>Seguimiento</h3><p>Registra la evolución de la piel, ajusta la rutina y mantén el contacto entre cita y cita.</p></div>
+    </div>
+
+    <div class="inv card">
+      <div class="inv-info">
+        <span class="nuevo">Nuevo</span>
+        <h3>Inventario de productos</h3>
+        <p>Agrega los productos que usas en cabina y los que vendes, y lleva el conteo de tu negocio sin hojas de cálculo.</p>
+        <ul class="list">
+          <li>Agrega productos con su costo, precio de venta y existencias.</li>
+          <li>Registra cuánto gastas en producto y cuánto vendes.</li>
+          <li>Anota cada resurtido y ve qué productos se están acabando.</li>
+        </ul>
+        <div class="etiquetas" aria-label="Etiquetas del inventario">
+          <span class="tag t-stock">En stock</span>
+          <span class="tag t-bajo">Stock bajo</span>
+          <span class="tag t-venta">Venta</span>
+          <span class="tag t-gasto">Gasto</span>
+          <span class="tag t-resurtido">Resurtido</span>
+        </div>
+      </div>
+
+      <div class="inv-panel mock">
+        <div class="inv-tabs" role="tablist" aria-label="Vistas del inventario">
+          <button type="button" role="tab" data-vista="productos" aria-selected="true" aria-controls="inv-body">Productos</button>
+          <button type="button" role="tab" data-vista="gastos" aria-selected="false" aria-controls="inv-body" tabindex="-1">Gastos</button>
+          <button type="button" role="tab" data-vista="ventas" aria-selected="false" aria-controls="inv-body" tabindex="-1">Ventas</button>
+          <button type="button" role="tab" data-vista="resurtidos" aria-selected="false" aria-controls="inv-body" tabindex="-1">Resurtidos</button>
+        </div>
+        <div class="inv-resumen">
+          <div><small>Gastado este mes</small><b>$4,850</b></div>
+          <div><small>Vendido este mes</small><b>$7,320</b></div>
+          <div><small>Ganancia</small><b class="pos">$2,470</b></div>
+        </div>
+        <div id="inv-body" class="inv-body" role="tabpanel" aria-live="polite"></div>
+        <button type="button" class="btn inv-add" disabled title="Ejemplo ilustrativo">+ Agregar producto</button>
+        <p class="inv-nota">Datos de ejemplo</p>
+      </div>
     </div>
   </div>
 </section>
@@ -366,6 +437,65 @@ footer a{color:var(--primary);font-weight:600}
       if (n !== null){ e.preventDefault(); tabs[n].focus(); mostrar(tabs[n].getAttribute('data-id')); }
     });
   });
+})();
+
+(function(){
+  var vistas = {
+    productos: [
+      { nom: "Sérum de niacinamida 30 ml", det: "Costo $180 · Venta $320", monto: "12 pzas", tag: ["t-stock", "En stock"] },
+      { nom: "Protector solar FPS 50", det: "Costo $210 · Venta $390", monto: "3 pzas", tag: ["t-bajo", "Stock bajo"] },
+      { nom: "Limpiador espumoso 150 ml", det: "Costo $140 · Venta $260", monto: "8 pzas", tag: ["t-stock", "En stock"] },
+      { nom: "Mascarilla de arcilla", det: "Uso en cabina", monto: "2 pzas", tag: ["t-bajo", "Stock bajo"] }
+    ],
+    gastos: [
+      { nom: "Compra a proveedor", det: "10 × Sérum de niacinamida · 28 nov", monto: "−$1,800", tag: ["t-gasto", "Gasto"] },
+      { nom: "Compra a proveedor", det: "6 × Protector solar FPS 50 · 21 nov", monto: "−$1,260", tag: ["t-gasto", "Gasto"] },
+      { nom: "Insumos de cabina", det: "Mascarillas y algodón · 15 nov", monto: "−$1,790", tag: ["t-gasto", "Gasto"] }
+    ],
+    ventas: [
+      { nom: "Sérum de niacinamida", det: "2 pzas · Clienta: Laura M. · 3 dic", monto: "+$640", tag: ["t-venta", "Venta"] },
+      { nom: "Protector solar FPS 50", det: "1 pza · Clienta: Ana R. · 1 dic", monto: "+$390", tag: ["t-venta", "Venta"] },
+      { nom: "Kit rutina de noche", det: "1 kit · Clienta: Sofía G. · 29 nov", monto: "+$890", tag: ["t-venta", "Venta"] }
+    ],
+    resurtidos: [
+      { nom: "Sérum de niacinamida", det: "Antes 2 → ahora 12 pzas · 28 nov", monto: "+10 pzas", tag: ["t-resurtido", "Resurtido"] },
+      { nom: "Protector solar FPS 50", det: "Antes 0 → ahora 6 pzas · 21 nov", monto: "+6 pzas", tag: ["t-resurtido", "Resurtido"] },
+      { nom: "Mascarilla de arcilla", det: "Se recomienda resurtir pronto", monto: "2 pzas", tag: ["t-bajo", "Stock bajo"] }
+    ]
+  };
+
+  var tabs = document.querySelectorAll('.inv-tabs [role="tab"]');
+  var body = document.getElementById('inv-body');
+  if (!body) return;
+
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+  function mostrar(v){
+    var items = vistas[v];
+    if (!items) return;
+    body.innerHTML = items.map(function(it){
+      return '<div class="inv-item"><div><div class="nom">' + esc(it.nom) + '</div><div class="det">' + esc(it.det) + '</div></div>' +
+             '<div class="der"><span class="monto">' + esc(it.monto) + '</span><span class="tag ' + it.tag[0] + '">' + esc(it.tag[1]) + '</span></div></div>';
+    }).join('');
+    body.classList.remove('ficha-body'); void body.offsetWidth; body.classList.add('ficha-body');
+    tabs.forEach(function(t){
+      var activo = t.getAttribute('data-vista') === v;
+      t.setAttribute('aria-selected', activo ? 'true' : 'false');
+      t.setAttribute('tabindex', activo ? '0' : '-1');
+    });
+  }
+
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ mostrar(t.getAttribute('data-vista')); });
+    t.addEventListener('keydown', function(e){
+      var n = null;
+      if (e.key === 'ArrowRight') n = (i + 1) % tabs.length;
+      if (e.key === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+      if (n !== null){ e.preventDefault(); tabs[n].focus(); mostrar(tabs[n].getAttribute('data-vista')); }
+    });
+  });
+
+  mostrar('productos');
 })();
 </script>
 </body>
