@@ -110,6 +110,49 @@ h1 em{font-style:normal;color:var(--accent-text)}
 .inv-add{width:100%;margin-top:14px;opacity:.9;cursor:default}
 .inv-nota{text-align:center;color:var(--muted);font-size:.76rem;margin-top:8px}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (min-width:861px){.inv.rev{grid-template-columns:1.1fr .9fr}.inv.rev .inv-info{order:2}}
+.rt-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.rt-tabs+.rt-tabs{margin-top:8px}
+.rt-lbl{width:100%;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.rt-tabs button{font:inherit;font-size:.84rem;font-weight:600;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.rt-tabs button:hover{border-color:var(--primary);color:var(--primary)}
+.rt-tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rt-tabs button[aria-selected="true"],.rt-tabs button[aria-pressed="true"]{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.rt-tabs.grande button{font-size:.92rem;padding:8px 18px}
+.rt-sub{color:var(--muted);font-size:.84rem;margin:14px 0 4px}
+.paso{display:grid;grid-template-columns:auto 56px 1fr;gap:12px;align-items:start;padding:13px 0;border-top:1px solid var(--line)}
+.paso:first-child{border-top:0}
+.pnum{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:800;margin-top:15px}
+.foto{width:56px;height:56px;border-radius:14px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.foto svg{width:44px;height:52px;display:block}
+.paso small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-text)}
+.paso b{display:block;font-size:.93rem;line-height:1.3}
+.paso .linea{font-size:.78rem;color:var(--muted)}
+.paso .ind{font-size:.86rem;margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--tint)}
+.alt .inv-panel .paso .ind{background:var(--surface);border:1px solid var(--line)}
+.tpl-list{display:grid;gap:10px;margin-top:14px}
+.tpl{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.tpl b{display:block;font-size:.95rem}
+.tpl .tpl-tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.tpl .meta{font-size:.8rem;color:var(--muted)}
+.tpl .usar{flex:none;font-size:.8rem;font-weight:700;color:var(--primary);border:1px solid var(--primary);border-radius:999px;padding:5px 12px;white-space:nowrap}
+.t-piel{background:#DDE7E0;color:#3E4F4D}
+.t-obj{background:#F1E3C9;color:#6F5320}
+.vacio{color:var(--muted);font-size:.9rem;text-align:center;padding:20px 0}
+.cat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+@media (max-width:480px){.cat-grid{grid-template-columns:1fr}}
+.prod{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.prod-top{display:flex;gap:10px;align-items:center}
+.prod-top b{display:block;font-size:.88rem;line-height:1.25}
+.prod-top .precio{font-size:.82rem;font-weight:700;color:var(--primary);font-variant-numeric:tabular-nums}
+.prod .lbl{font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.prod .chips-mini{display:flex;flex-wrap:wrap;gap:4px}
+.prod .chips-mini span{font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--tint);color:var(--primary)}
+.prod .evitar{font-size:.76rem;color:var(--accent-text)}
+.l-calma{background:#DDE7E0;color:#3E4F4D}
+.l-clarity{background:#F3DCD9;color:#8A4842}
+.l-luminosa{background:#F1E3C9;color:#6F5320}
+.l-hidra{background:#D9E3EE;color:#34506B}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-top:40px}
 .step{display:flex;gap:18px}
 .num{flex:none;width:46px;height:46px;border-radius:50%;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;font-weight:800;font-size:1.15rem}
@@ -216,6 +259,88 @@ footer a{color:var(--primary);font-weight:600}
         <div id="inv-body" class="inv-body" role="tabpanel" aria-live="polite"></div>
         <button type="button" class="btn inv-add" disabled title="Ejemplo ilustrativo">+ Agregar producto</button>
         <p class="inv-nota">Datos de ejemplo</p>
+      </div>
+    </div>
+
+    <div class="inv card" id="constructor">
+      <div class="inv-info">
+        <span class="nuevo">Nuevo</span>
+        <h3>Constructor de rutinas</h3>
+        <p>Arma la rutina de mañana y de noche de cada clienta paso a paso, con la foto de cada producto y las indicaciones exactas de uso.</p>
+        <ul class="list">
+          <li>Rutinas AM y PM separadas y en el orden correcto.</li>
+          <li>Cada paso muestra la foto del producto para que la clienta lo reconozca.</li>
+          <li>Indicaciones exactas: cantidad, forma de aplicar y frecuencia.</li>
+        </ul>
+      </div>
+      <div class="inv-panel mock">
+        <div class="rt-tabs grande" id="rt-tabs" role="tablist" aria-label="Momento de la rutina">
+          <button type="button" role="tab" data-rt="am" aria-selected="true" aria-controls="rt-body">☀ Rutina AM</button>
+          <button type="button" role="tab" data-rt="pm" aria-selected="false" aria-controls="rt-body" tabindex="-1">☾ Rutina PM</button>
+        </div>
+        <p class="rt-sub" id="rt-sub"></p>
+        <div id="rt-body" role="tabpanel" aria-live="polite"></div>
+        <p class="inv-nota">Datos de ejemplo</p>
+      </div>
+    </div>
+
+    <div class="inv card rev" id="biblioteca">
+      <div class="inv-info">
+        <span class="nuevo">Nuevo</span>
+        <h3>Biblioteca de rutinas</h3>
+        <p>Guarda tus rutinas más usadas como plantillas, organizadas por tipo de piel y objetivo, y úsalas con una nueva clienta en segundos.</p>
+        <ul class="list">
+          <li>Plantillas por tipo de piel: grasa, mixta, seca o sensible.</li>
+          <li>Plantillas por objetivo: acné, manchas, hidratación, antiedad o rojeces.</li>
+          <li>Aplica una plantilla y ajústala a cada clienta.</li>
+        </ul>
+      </div>
+      <div class="inv-panel mock">
+        <div class="rt-tabs" id="bib-piel" role="group" aria-label="Filtrar por tipo de piel">
+          <span class="rt-lbl">Tipo de piel</span>
+          <button type="button" data-v="Todas" aria-pressed="true">Todas</button>
+          <button type="button" data-v="Grasa" aria-pressed="false">Grasa</button>
+          <button type="button" data-v="Mixta" aria-pressed="false">Mixta</button>
+          <button type="button" data-v="Seca" aria-pressed="false">Seca</button>
+          <button type="button" data-v="Sensible" aria-pressed="false">Sensible</button>
+        </div>
+        <div class="rt-tabs" id="bib-obj" role="group" aria-label="Filtrar por objetivo">
+          <span class="rt-lbl">Objetivo</span>
+          <button type="button" data-v="Todos" aria-pressed="true">Todos</button>
+          <button type="button" data-v="Acné" aria-pressed="false">Acné</button>
+          <button type="button" data-v="Manchas" aria-pressed="false">Manchas</button>
+          <button type="button" data-v="Hidratación" aria-pressed="false">Hidratación</button>
+          <button type="button" data-v="Antiedad" aria-pressed="false">Antiedad</button>
+          <button type="button" data-v="Rojeces" aria-pressed="false">Rojeces</button>
+        </div>
+        <p class="rt-sub" id="bib-count" aria-live="polite"></p>
+        <div class="tpl-list" id="bib-body"></div>
+        <p class="inv-nota">Datos de ejemplo</p>
+      </div>
+    </div>
+
+    <div class="inv card" id="catalogo">
+      <div class="inv-info">
+        <span class="nuevo">Nuevo</span>
+        <h3>Catálogo de productos</h3>
+        <p>Tu catálogo con las líneas que manejas, los activos compatibles y la foto de cada producto, listo para armar rutinas.</p>
+        <ul class="list">
+          <li>Organizado por las líneas de producto que trabajas.</li>
+          <li>Activos compatibles y combinaciones a evitar en cada producto.</li>
+          <li>Tu clienta sabe exactamente qué comprar: nombre, foto y precio.</li>
+        </ul>
+      </div>
+      <div class="inv-panel mock">
+        <div class="rt-tabs" id="cat-lineas" role="group" aria-label="Filtrar por línea">
+          <span class="rt-lbl">Líneas</span>
+          <button type="button" data-v="Todas" aria-pressed="true">Todas</button>
+          <button type="button" data-v="Calma" aria-pressed="false">Calma</button>
+          <button type="button" data-v="Clarity" aria-pressed="false">Clarity</button>
+          <button type="button" data-v="Luminosa" aria-pressed="false">Luminosa</button>
+          <button type="button" data-v="Hidra" aria-pressed="false">Hidra</button>
+        </div>
+        <div class="cat-grid" id="cat-body" aria-live="polite"></div>
+        <p class="inv-nota">Productos y líneas de ejemplo · Las fotos reales las sube cada profesional</p>
       </div>
     </div>
   </div>
@@ -496,6 +621,156 @@ footer a{color:var(--primary);font-weight:600}
   });
 
   mostrar('productos');
+})();
+
+(function(){
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+  var colores = { Calma: "#A6B7AA", Clarity: "#C58F8A", Luminosa: "#D2A96A", Hidra: "#8FA9BF" };
+  var tapa = "#4A5958";
+
+  /* Ilustración del producto (en la app, la profesional sube la foto real) */
+  function foto(forma, linea){
+    var c = colores[linea] || "#A6B7AA", s = "";
+    if (forma === "gotero") s = '<ellipse cx="24" cy="10" rx="6" ry="7" fill="' + tapa + '"/><rect x="19" y="15" width="10" height="9" fill="' + tapa + '"/><rect x="13" y="24" width="22" height="36" rx="5" fill="' + c + '"/><rect x="17" y="34" width="14" height="14" rx="2" fill="#fff" opacity=".75"/>';
+    else if (forma === "bomba") s = '<rect x="15" y="6" width="14" height="6" rx="2" fill="' + tapa + '"/><rect x="27" y="7" width="9" height="3" rx="1" fill="' + tapa + '"/><rect x="20" y="12" width="6" height="9" fill="' + tapa + '"/><rect x="12" y="21" width="24" height="39" rx="6" fill="' + c + '"/><rect x="16" y="32" width="16" height="16" rx="2" fill="#fff" opacity=".75"/>';
+    else if (forma === "tubo") s = '<path d="M11 4 H37 L33 44 H15 Z" fill="' + c + '"/><rect x="16" y="44" width="16" height="15" rx="3" fill="' + tapa + '"/><rect x="17" y="14" width="14" height="16" rx="2" fill="#fff" opacity=".75"/>';
+    else if (forma === "tarro") s = '<rect x="6" y="22" width="36" height="10" rx="3" fill="' + tapa + '"/><rect x="8" y="31" width="32" height="25" rx="6" fill="' + c + '"/><rect x="15" y="37" width="18" height="12" rx="2" fill="#fff" opacity=".75"/>';
+    else s = '<rect x="18" y="8" width="12" height="13" rx="2" fill="' + tapa + '"/><rect x="13" y="21" width="22" height="39" rx="7" fill="' + c + '"/><rect x="17" y="32" width="14" height="16" rx="2" fill="#fff" opacity=".75"/>';
+    return '<div class="foto"><svg viewBox="0 0 48 64" role="img" aria-label="Foto del producto">' + s + '</svg></div>';
+  }
+
+  /* ---------- Constructor de rutinas ---------- */
+  var rutinas = {
+    am: {
+      sub: "Ejemplo: piel mixta con manchas · 5 pasos",
+      pasos: [
+        { paso: "Limpieza", prod: "Gel limpiador suave", linea: "Calma", forma: "bomba", ind: "2 pulsaciones sobre el rostro húmedo. Masajea 60 segundos y retira con agua tibia." },
+        { paso: "Tónico", prod: "Tónico equilibrante", linea: "Calma", forma: "frasco", ind: "3–4 gotas en las palmas y presiona suavemente sobre el rostro, sin frotar." },
+        { paso: "Sérum", prod: "Sérum de vitamina C 15%", linea: "Luminosa", forma: "gotero", ind: "3 gotas en rostro y cuello sobre la piel seca. Espera 1 minuto antes del siguiente paso." },
+        { paso: "Hidratante", prod: "Gel hidratante con ácido hialurónico", linea: "Hidra", forma: "tarro", ind: "Una porción del tamaño de un chícharo, distribuida en rostro y cuello." },
+        { paso: "Protector solar", prod: "Protector solar FPS 50", linea: "Luminosa", forma: "tubo", ind: "El largo de dos dedos para rostro y cuello. Reaplica cada 3 horas si hay exposición al sol." }
+      ]
+    },
+    pm: {
+      sub: "Ejemplo: piel mixta con manchas · 4 pasos",
+      pasos: [
+        { paso: "Desmaquillante", prod: "Bálsamo desmaquillante", linea: "Hidra", forma: "tarro", ind: "Masajea sobre el rostro seco 1 minuto, emulsiona con agua y retira." },
+        { paso: "Limpieza", prod: "Gel limpiador suave", linea: "Calma", forma: "bomba", ind: "Segunda limpieza: 2 pulsaciones, masajea 60 segundos y retira con agua tibia." },
+        { paso: "Tratamiento", prod: "Sérum de retinol 0.3%", linea: "Clarity", forma: "gotero", ind: "2–3 gotas sobre la piel completamente seca, 3 noches por semana. Evita el contorno de ojos." },
+        { paso: "Hidratante", prod: "Crema reparadora con ceramidas", linea: "Calma", forma: "tarro", ind: "Una capa generosa en rostro y cuello para sellar el tratamiento." }
+      ]
+    }
+  };
+
+  var rtTabs = document.querySelectorAll('#rt-tabs [role="tab"]');
+  var rtBody = document.getElementById('rt-body');
+  var rtSub = document.getElementById('rt-sub');
+
+  function mostrarRutina(k){
+    var r = rutinas[k];
+    if (!r || !rtBody) return;
+    rtSub.textContent = r.sub;
+    rtBody.innerHTML = r.pasos.map(function(p, i){
+      return '<div class="paso"><span class="pnum">' + (i + 1) + '</span>' + foto(p.forma, p.linea) +
+        '<div><small>' + esc(p.paso) + '</small><b>' + esc(p.prod) + '</b><span class="linea">Línea ' + esc(p.linea) + '</span>' +
+        '<p class="ind">' + esc(p.ind) + '</p></div></div>';
+    }).join('');
+    rtBody.classList.remove('ficha-body'); void rtBody.offsetWidth; rtBody.classList.add('ficha-body');
+    rtTabs.forEach(function(t){
+      var on = t.getAttribute('data-rt') === k;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.setAttribute('tabindex', on ? '0' : '-1');
+    });
+  }
+  rtTabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ mostrarRutina(t.getAttribute('data-rt')); });
+    t.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+        e.preventDefault();
+        var n = rtTabs[(i + 1) % rtTabs.length];
+        n.focus(); mostrarRutina(n.getAttribute('data-rt'));
+      }
+    });
+  });
+  mostrarRutina('am');
+
+  /* Botones de filtro (uno activo por grupo) */
+  function filtro(id, alCambiar){
+    var grupo = document.getElementById(id);
+    if (!grupo) return function(){ return null; };
+    var bs = grupo.querySelectorAll('button');
+    bs.forEach(function(b){
+      b.addEventListener('click', function(){
+        bs.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        alCambiar();
+      });
+    });
+    return function(){ var a = grupo.querySelector('button[aria-pressed="true"]'); return a ? a.getAttribute('data-v') : null; };
+  }
+
+  /* ---------- Biblioteca de rutinas ---------- */
+  var plantillas = [
+    { nom: "Control de grasa y poros", piel: "Grasa", obj: "Acné", am: 4, pm: 4, usos: 32 },
+    { nom: "Acné leve sin resecar", piel: "Mixta", obj: "Acné", am: 4, pm: 3, usos: 18 },
+    { nom: "Luminosidad y manchas", piel: "Mixta", obj: "Manchas", am: 5, pm: 4, usos: 27 },
+    { nom: "Hidratación profunda", piel: "Seca", obj: "Hidratación", am: 4, pm: 3, usos: 21 },
+    { nom: "Antiedad progresivo", piel: "Seca", obj: "Antiedad", am: 5, pm: 4, usos: 15 },
+    { nom: "Calma y barrera", piel: "Sensible", obj: "Rojeces", am: 3, pm: 3, usos: 24 }
+  ];
+  var bibBody = document.getElementById('bib-body');
+  var bibCount = document.getElementById('bib-count');
+  var getPiel, getObj;
+
+  function mostrarBiblioteca(){
+    if (!bibBody) return;
+    var piel = getPiel(), obj = getObj();
+    var lista = plantillas.filter(function(p){
+      return (piel === "Todas" || p.piel === piel) && (obj === "Todos" || p.obj === obj);
+    });
+    bibCount.textContent = lista.length === 1 ? "1 plantilla guardada" : lista.length + " plantillas guardadas";
+    bibBody.innerHTML = lista.length ? lista.map(function(p){
+      return '<div class="tpl"><div><b>' + esc(p.nom) + '</b>' +
+        '<div class="tpl-tags"><span class="tag t-piel">Piel ' + esc(p.piel.toLowerCase()) + '</span><span class="tag t-obj">' + esc(p.obj) + '</span></div>' +
+        '<span class="meta">AM ' + p.am + ' pasos · PM ' + p.pm + ' pasos · Usada ' + p.usos + ' veces</span></div>' +
+        '<span class="usar">Usar plantilla</span></div>';
+    }).join('') : '<p class="vacio">Aún no hay plantillas con esta combinación. Guarda una desde el constructor de rutinas.</p>';
+    bibBody.classList.remove('ficha-body'); void bibBody.offsetWidth; bibBody.classList.add('ficha-body');
+  }
+  getPiel = filtro('bib-piel', mostrarBiblioteca);
+  getObj = filtro('bib-obj', mostrarBiblioteca);
+  mostrarBiblioteca();
+
+  /* ---------- Catálogo de productos ---------- */
+  var productos = [
+    { nom: "Gel limpiador suave", linea: "Calma", forma: "bomba", precio: "$260", activos: ["Pantenol", "Aloe vera"], compat: ["Retinol", "Vitamina C", "Ácido salicílico"] },
+    { nom: "Tónico equilibrante", linea: "Calma", forma: "frasco", precio: "$240", activos: ["Niacinamida 2%"], compat: ["Ácido hialurónico", "Retinol"] },
+    { nom: "Crema reparadora con ceramidas", linea: "Calma", forma: "tarro", precio: "$420", activos: ["Ceramidas", "Niacinamida"], compat: ["Retinol", "Ácido salicílico"] },
+    { nom: "Sérum de retinol 0.3%", linea: "Clarity", forma: "gotero", precio: "$480", activos: ["Retinol", "Escualano"], compat: ["Niacinamida", "Ceramidas"], evitar: "Ácido salicílico o vitamina C en la misma noche" },
+    { nom: "Gel exfoliante BHA 2%", linea: "Clarity", forma: "frasco", precio: "$360", activos: ["Ácido salicílico"], compat: ["Niacinamida", "Ácido hialurónico"], evitar: "Retinol en la misma noche" },
+    { nom: "Sérum de vitamina C 15%", linea: "Luminosa", forma: "gotero", precio: "$520", activos: ["Vitamina C", "Vitamina E"], compat: ["Ácido hialurónico", "Protector solar"], evitar: "Retinol en el mismo momento" },
+    { nom: "Protector solar FPS 50", linea: "Luminosa", forma: "tubo", precio: "$390", activos: ["Filtros minerales"], compat: ["Vitamina C", "Niacinamida"] },
+    { nom: "Gel hidratante con ácido hialurónico", linea: "Hidra", forma: "tarro", precio: "$340", activos: ["Ácido hialurónico"], compat: ["Vitamina C", "Retinol", "Niacinamida"] }
+  ];
+  var catBody = document.getElementById('cat-body');
+  var getLinea;
+
+  function mostrarCatalogo(){
+    if (!catBody) return;
+    var l = getLinea();
+    var lista = productos.filter(function(p){ return l === "Todas" || p.linea === l; });
+    catBody.innerHTML = lista.map(function(p){
+      return '<div class="prod"><div class="prod-top">' + foto(p.forma, p.linea) +
+        '<div><b>' + esc(p.nom) + '</b><span class="tag l-' + p.linea.toLowerCase() + '">Línea ' + esc(p.linea) + '</span> <span class="precio">' + esc(p.precio) + '</span></div></div>' +
+        '<div><div class="lbl">Activos</div><div class="chips-mini">' + p.activos.map(function(a){ return '<span>' + esc(a) + '</span>'; }).join('') + '</div></div>' +
+        '<div><div class="lbl">Compatible con</div><div class="chips-mini">' + p.compat.map(function(a){ return '<span>' + esc(a) + '</span>'; }).join('') + '</div></div>' +
+        (p.evitar ? '<div class="evitar">⚠ Evitar: ' + esc(p.evitar) + '</div>' : '') +
+        '</div>';
+    }).join('');
+    catBody.classList.remove('ficha-body'); void catBody.offsetWidth; catBody.classList.add('ficha-body');
+  }
+  getLinea = filtro('cat-lineas', mostrarCatalogo);
+  mostrarCatalogo();
 })();
 </script>
 </body>
