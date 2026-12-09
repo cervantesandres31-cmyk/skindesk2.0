@@ -171,3 +171,17 @@ footer a{color:var(--primary);font-weight:600}
 .volver{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:.92rem;color:var(--primary);text-decoration:none;margin-bottom:28px}
 .volver:hover{text-decoration:underline}
 nav a[aria-current="page"]{border-color:var(--accent);color:var(--primary)}
+
+/* ---------- Capturas de la app ---------- */
+.browser{margin:40px auto 0;max-width:1000px;border-radius:18px;border:1px solid var(--line);background:var(--surface);box-shadow:0 24px 50px -28px rgba(43,53,52,.5);overflow:hidden}
+.browser-bar{display:flex;gap:6px;padding:11px 14px;border-bottom:1px solid var(--line)}
+.browser-bar span{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.browser img{display:block;width:100%;height:auto}
+.dash-grid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin-top:32px}
+.captura{margin:26px 0 0}
+.captura a{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface);box-shadow:0 14px 30px -20px rgba(43,53,52,.45)}
+.captura a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.captura img{display:block;width:100%;height:auto}
+.captura figcaption{font-size:.8rem;color:var(--muted);margin-top:8px}
+.secciones{justify-content:center;max-width:760px;margin:26px auto 0}
+.secciones .chip{background:var(--surface);border:1px solid var(--line);padding:6px 14px}

@@ -13,6 +13,11 @@ js/
   atlas.js        Fichas interactivas de cada compuesto (index.html y atlas.html)
   inventario.js   Inventario de productos (index.html)
   rutinas.js      Constructor de rutinas, biblioteca y catálogo (index.html)
+img/
+  dashboard.webp  Capturas de la app que se muestran en la landing
+  biblioteca.webp
+  catalogo.webp
+  atlas.webp
 ```
 
 ## Cómo verla
@@ -26,6 +31,7 @@ https://cervantesandres31-cmyk.github.io/skindesk2.0/
 
 - **Textos y secciones:** `index.html` y `atlas.html`
 - **Colores de marca:** variables al inicio de `css/styles.css` (`--primary`, `--accent`, etc.)
+- **Capturas de la app:** reemplaza los archivos de `img/` con el mismo nombre
 - **Fichas del Atlas:** objeto `fichas` en `js/atlas.js`
 - **Datos de ejemplo del inventario:** objeto `vistas` en `js/inventario.js`
 - **Rutinas, plantillas y productos de ejemplo:** objetos `rutinas`, `plantillas` y `productos` en `js/rutinas.js`
