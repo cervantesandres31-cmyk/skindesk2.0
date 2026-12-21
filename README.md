@@ -7,12 +7,14 @@ Landing page de SkinDesk, la plataforma para cosmetólogas y esteticistas.
 ```
 index.html        Landing principal: Funciones, Atlas, Cómo funciona y Planes
 atlas.html        Página del Atlas dermocosmético (se abre en otra pestaña)
+login.html        Inicio de sesión (vista previa, todavía sin conectar)
 css/
   styles.css      Estilos compartidos por las dos páginas
 js/
   atlas.js        Fichas interactivas de cada compuesto (index.html y atlas.html)
   inventario.js   Inventario de productos (index.html)
   rutinas.js      Constructor de rutinas, biblioteca y catálogo (index.html)
+  login.js        Validación del formulario de inicio de sesión (login.html)
 img/
   dashboard.webp  Capturas de la app que se muestran en la landing
   biblioteca.webp
