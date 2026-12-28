@@ -74,7 +74,9 @@ La clave de Claude Console **nunca** va en la página: GitHub Pages es público 
 
 Mientras `js/chat-config.js` tenga los valores de ejemplo, el chat se muestra en modo **vista previa** y avisa que aún no está conectado.
 
-### Dónde ver los chats
+### Dónde ver los chats y los contactos
+
+- Antes de su primer mensaje, la visitante deja nombre, apellido, correo y WhatsApp (tabla `contactos`; la crea `supabase/migrations/20261228000000_contactos.sql`).
 
 - **Table Editor:** `chat_conversations` (una fila por visitante) y `chat_messages` (cada mensaje, con el modelo y los tokens usados).
 - **SQL Editor:** `select * from chat_resumen;` muestra cada conversación con su primera pregunta y número de mensajes.

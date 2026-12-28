@@ -28,6 +28,11 @@
   var historial = [];
   try { historial = JSON.parse(leer(KEY_MSGS) || '[]') || []; } catch(e){ historial = []; }
 
+  /* Datos de contacto: se piden una vez, antes del primer mensaje */
+  var KEY_DATOS = 'skindesk_chat_contacto';
+  var contacto = null;
+  try { contacto = JSON.parse(leer(KEY_DATOS) || 'null'); } catch(e){ contacto = null; }
+
   function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
   function formato(t){
     return esc(t)
@@ -52,6 +57,16 @@
       '</header>' +
       '<div class="chat-mensajes" aria-live="polite"></div>' +
       '<div class="chat-sugerencias"></div>' +
+      '<form class="chat-datos" hidden novalidate>' +
+        '<p>Déjanos tus datos para empezar 💚</p>' +
+        '<input name="nombre" aria-label="Nombre" placeholder="Nombre" autocomplete="given-name" maxlength="80" required>' +
+        '<input name="apellido" aria-label="Apellido" placeholder="Apellido" autocomplete="family-name" maxlength="80" required>' +
+        '<input name="correo" type="email" aria-label="Correo electrónico" placeholder="Correo electrónico" autocomplete="email" maxlength="160" required>' +
+        '<input name="whatsapp" type="tel" aria-label="Número de WhatsApp" placeholder="WhatsApp, ej. +52 55 1234 5678" autocomplete="tel" maxlength="22" required>' +
+        '<small class="chat-datos-error" role="alert"></small>' +
+        '<button type="submit">Empezar chat</button>' +
+        '<small>Al continuar aceptas que guardemos tus datos y la conversación, y que te contactemos por correo o WhatsApp.</small>' +
+      '</form>' +
       '<form class="chat-form">' +
         '<label class="chat-oculto" for="chat-input">Escribe tu mensaje</label>' +
         '<textarea id="chat-input" rows="1" maxlength="' + MAX_CHARS + '" placeholder="Escribe tu pregunta…"></textarea>' +
@@ -70,7 +85,32 @@
   var form = raiz.querySelector('.chat-form');
   var input = raiz.querySelector('#chat-input');
   var enviarBtn = raiz.querySelector('.chat-enviar');
+  var datos = raiz.querySelector('.chat-datos');
+  var datosError = raiz.querySelector('.chat-datos-error');
   var ocupado = false;
+
+  function mostrarDatos(){
+    var falta = configurado && !contacto;
+    datos.hidden = !falta;
+    form.hidden = falta;
+    sug.hidden = falta;
+  }
+
+  datos.addEventListener('submit', function(e){
+    e.preventDefault();
+    var c = {};
+    ['nombre','apellido','correo','whatsapp'].forEach(function(k){ c[k] = datos.elements[k].value.trim(); });
+    var error = '';
+    if (!c.nombre || !c.apellido) error = 'Escribe tu nombre y apellido.';
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.correo)) error = 'Revisa tu correo electrónico.';
+    else if (!/^\+?[0-9]{10,15}$/.test(c.whatsapp.replace(/[\s().-]/g, ''))) error = 'Tu WhatsApp debe tener al menos 10 dígitos.';
+    datosError.textContent = error;
+    if (error) return;
+    contacto = c;
+    guardar(KEY_DATOS, JSON.stringify(c));
+    mostrarDatos();
+    input.focus();
+  });
 
   function burbuja(rol, texto, extra){
     var d = document.createElement('div');
@@ -101,6 +141,7 @@
       burbuja('assistant', 'El chat todavía no está conectado. Mientras tanto, escríbenos a soporte@skindesk.co.', 'aviso');
     }
     pintarSugerencias();
+    mostrarDatos();
   }
 
   function abrir(){
@@ -108,7 +149,7 @@
     boton.setAttribute('aria-expanded', 'true');
     raiz.classList.add('abierto');
     lista.scrollTop = lista.scrollHeight;
-    input.focus();
+    (datos.hidden ? input : datos.elements.nombre).focus();
   }
   function cerrar(){
     panel.hidden = true;
@@ -147,7 +188,7 @@
 
   function enviar(texto){
     texto = String(texto || '').trim();
-    if (!texto || ocupado) return;
+    if (!texto || ocupado || (configurado && !contacto)) return;
     if (texto.length > MAX_CHARS) texto = texto.slice(0, MAX_CHARS);
 
     input.value = ''; ajustarAlto();
@@ -179,6 +220,7 @@
       body: JSON.stringify({
         conversation_id: convId,
         message: texto,
+        contacto: contacto,
         page: (location.pathname.split('/').pop() || 'index.html')
       }),
       signal: ctrl ? ctrl.signal : undefined
@@ -193,6 +235,7 @@
         guardar(KEY_MSGS, JSON.stringify(historial.slice(-40)));
         burbuja('assistant', res.d.reply);
       } else {
+        if (res.d.falta_contacto){ contacto = null; borrar(KEY_DATOS); mostrarDatos(); }
         burbuja('assistant', res.d.error || 'No pude responder en este momento. Intenta de nuevo.', 'error');
       }
     })
