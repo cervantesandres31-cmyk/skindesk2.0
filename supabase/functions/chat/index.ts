@@ -13,7 +13,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 
 const ANTHROPIC_API_KEY = Deno.env.get("ANTHROPIC_API_KEY") ?? "";
 const MODEL = Deno.env.get("ANTHROPIC_MODEL") ?? "claude-haiku-5-5";
-const ALLOWED_ORIGINS = (Deno.env.get("ALLOWED_ORIGINS") ?? "")
+const ALLOWED_ORIGINS = (Deno.env.get("ALLOWED_ORIGINS") ?? "https://cervantesandres31-cmyk.github.io")
   .split(",").map((s) => s.trim().replace(/\/$/, "")).filter(Boolean);
 
 const MAX_CHARS = 1000;        // largo máximo de cada mensaje de la visitante
@@ -93,6 +93,21 @@ function ordenar(historial: Msg[]): Msg[] {
   return out;
 }
 
+type Contacto = { nombre: string; apellido: string; correo: string; whatsapp: string };
+
+// Valida y limpia los datos del formulario. Devuelve null si falta algo.
+function leerContacto(x: unknown): Contacto | null {
+  const c = (x ?? {}) as Record<string, unknown>;
+  const nombre = String(c.nombre ?? "").trim().slice(0, 80);
+  const apellido = String(c.apellido ?? "").trim().slice(0, 80);
+  const correo = String(c.correo ?? "").trim().toLowerCase();
+  const whatsapp = String(c.whatsapp ?? "").replace(/[\s().-]/g, "");
+  if (!nombre || !apellido) return null;
+  if (correo.length > 160 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) return null;
+  if (!/^\+?[0-9]{10,15}$/.test(whatsapp)) return null;
+  return { nombre, apellido, correo, whatsapp };
+}
+
 Deno.serve(async (req) => {
   const origin = (req.headers.get("origin") ?? "").replace(/\/$/, "");
   const headers = corsHeaders(origin);
@@ -107,7 +122,7 @@ Deno.serve(async (req) => {
     return json({ error: "El chat no está configurado todavía." }, 500, headers);
   }
 
-  let body: { conversation_id?: unknown; message?: unknown; page?: unknown };
+  let body: { conversation_id?: unknown; message?: unknown; page?: unknown; contacto?: unknown };
   try {
     body = await req.json();
   } catch {
@@ -133,6 +148,26 @@ Deno.serve(async (req) => {
       { onConflict: "id", ignoreDuplicates: true },
     );
     if (convErr) throw convErr;
+
+    // 1b. Ligar la conversación a sus datos de contacto (obligatorios para chatear).
+    const { data: conv, error: leerErr } = await supabase.from("chat_conversations")
+      .select("contacto_id").eq("id", conversationId).single();
+    if (leerErr) throw leerErr;
+    if (!conv.contacto_id) {
+      const contacto = leerContacto(body.contacto);
+      if (!contacto) {
+        return json({ error: "Revisa tus datos para empezar el chat.", falta_contacto: true }, 400, headers);
+      }
+      const { error: altaErr } = await supabase.from("contactos")
+        .upsert(contacto, { onConflict: "correo,whatsapp", ignoreDuplicates: true });
+      if (altaErr) throw altaErr;
+      const { data: fila, error: idErr } = await supabase.from("contactos")
+        .select("id").eq("correo", contacto.correo).eq("whatsapp", contacto.whatsapp).single();
+      if (idErr) throw idErr;
+      const { error: ligaErr } = await supabase.from("chat_conversations")
+        .update({ contacto_id: fila.id }).eq("id", conversationId);
+      if (ligaErr) throw ligaErr;
+    }
 
     // 2. Límite de mensajes por conversación.
     const { count, error: countErr } = await supabase

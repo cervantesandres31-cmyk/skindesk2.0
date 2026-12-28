@@ -300,6 +300,15 @@ nav a[aria-current="page"]{border-color:var(--accent);color:var(--primary)}
 .chat-enviar:disabled,.chat-form textarea:disabled{opacity:.55;cursor:default}
 .chat-enviar:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 .chat-aviso{margin:0;padding:0 14px 10px;font-size:.72rem;color:var(--muted);background:var(--surface);text-align:center}
+.chat-datos{display:flex;flex-direction:column;gap:7px;padding:10px 12px;border-top:1px solid var(--line);background:var(--surface);overflow-y:auto;flex:none;max-height:75%}
+.chat-datos[hidden],.chat-form[hidden],.chat-sugerencias[hidden]{display:none}
+.chat-datos p{margin:0;font-weight:700}
+.chat-datos input{font:inherit;font-size:.93rem;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg);color:var(--text)}
+.chat-datos input:focus{outline:2px solid var(--accent);border-color:transparent}
+.chat-datos button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:10px;background:#5C6E6C;color:#fff;cursor:pointer}
+.chat-datos small{font-size:.72rem;color:var(--muted)}
+.chat-datos .chat-datos-error{color:#8A4842}
+.chat-datos .chat-datos-error:empty{display:none}
 .chat-oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:480px){
   .chat{right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
