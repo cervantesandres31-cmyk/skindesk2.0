@@ -13,8 +13,8 @@ h1,h2,h3{line-height:1.15;margin:0}
 p{margin:0}
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
-.logo{font-size:1.4rem;font-weight:800;color:var(--primary);text-decoration:none;letter-spacing:-.02em}
-.logo b{color:var(--accent)}
+.logo{display:inline-block;line-height:0;text-decoration:none}
+.logo img{display:block;height:54px;width:auto}
 nav{display:flex;gap:4px 22px;flex-wrap:wrap}
 nav a{color:var(--text);text-decoration:none;font-weight:600;font-size:.95rem;padding:6px 2px;border-bottom:2px solid transparent}
 nav a:hover{border-color:var(--accent)}
@@ -223,8 +223,7 @@ nav a[aria-current="page"]{border-color:var(--accent);color:var(--primary)}
 .page-login::before{display:none}
 .login{display:grid;grid-template-columns:1.15fr .85fr;min-height:100vh;min-height:100dvh}
 .login-visual{background:#5C6E6C;color:#fff;padding:40px 48px;display:flex;flex-direction:column;gap:28px;overflow:hidden}
-.logo-claro{color:#fff}
-.logo-claro b{color:#F1D3B8}
+.logo-claro{align-self:flex-start}
 .login-visual-txt h2{font-size:clamp(1.6rem,3vw,2.3rem);font-weight:800;letter-spacing:-.02em;line-height:1.15}
 .login-visual-txt p{margin-top:10px;color:#DCE4DF;max-width:440px}
 .login-shot{margin:auto 0 0;max-width:none;border-color:rgba(255,255,255,.18);box-shadow:0 30px 60px -30px rgba(0,0,0,.55)}
